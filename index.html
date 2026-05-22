@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlackCut Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #0a0a0a;
+  --dark: #111111;
+  --dark2: #1a1a1a;
+  --dark3: #222222;
+  --gold: #c8a96e;
+  --gold2: #e8c98a;
+  --white: #f5f5f0;
+  --gray: #888;
+  --gray2: #555;
+  --radius: 8px;
+  --transition: .3s cubic-bezier(.4,0,.2,1);
+  --shadow: 0 8px 32px rgba(0,0,0,.4);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: .04em; line-height: 1.1; }
+
+a { color: inherit; text-decoration: none; }
+
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 24px 0; transition: var(--transition);
+}
+.navbar.scrolled {
+  background: rgba(10,10,10,.95);
+  backdrop-filter: blur(16px);
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(200,169,110,.15);
+}
+.nav-inner {
+  max-width: 1180px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem; letter-spacing: .1em;
+  color: var(--white);
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+.nav-links a {
+  font-size: .85rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(245,245,240,.6); transition: var(--transition);
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--gold); color: var(--black) !important;
+  padding: 10px 22px !important; border-radius: 4px !important;
+  font-weight: 700 !important;
+}
+.nav-cta:hover { background: var(--gold2) !important; }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer;
+}
+.hamburger span {
+  display: block; width: 26px; height: 2px;
+  background: var(--white); border-radius: 2px; transition: var(--transition);
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1800&q=85') center/cover no-repeat;
+  display: flex; align-items: center;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(10,10,10,.92) 0%, rgba(10,10,10,.7) 50%, rgba(10,10,10,.3) 100%);
+}
+.hero-content {
+  position: relative; z-index: 1;
+  max-width: 1180px; margin: 0 auto; padding: 0 24px;
+  padding-top: 80px;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px;
+}
+.hero-eyebrow span {
+  font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold);
+}
+.hero-line { flex: 0 0 40px; height: 1px; background: var(--gold); }
+
+.hero-content h1 {
+  font-size: clamp(4rem, 10vw, 8rem);
+  color: var(--white); margin-bottom: 8px;
+}
+.hero-content h1 em { color: var(--gold); font-style: normal; }
+
+.hero-sub {
+  font-size: 1rem; color: rgba(245,245,240,.55);
+  letter-spacing: .04em; text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-gold {
+  background: var(--gold); color: var(--black);
+  padding: 14px 36px; border-radius: 4px;
+  font-weight: 700; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase;
+  transition: var(--transition);
+}
+.btn-gold:hover { background: var(--gold2); transform: translateY(-2px); }
+.btn-outline {
+  border: 1px solid rgba(245,245,240,.3); color: var(--white);
+  padding: 14px 36px; border-radius: 4px;
+  font-weight: 500; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase;
+  transition: var(--transition);
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-stats {
+  position: absolute; bottom: 48px; right: 48px;
+  display: flex; gap: 48px; z-index: 1;
+}
+.stat { text-align: center; }
+.stat-num {
+  display: block;
+  font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem;
+  color: var(--gold); letter-spacing: .05em;
+}
+.stat-label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gray); }
+
+/* ===== STRIP ===== */
+.strip {
+  background: var(--gold);
+  padding: 16px 0; overflow: hidden;
+}
+.strip-inner {
+  display: flex; gap: 0;
+  white-space: nowrap;
+}
+.strip-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem; letter-spacing: .15em; color: var(--black);
+  padding: 0 32px;
+  display: inline-flex; align-items: center; gap: 24px;
+  animation: marquee 20s linear infinite;
+}
+.strip-dot { color: rgba(0,0,0,.3); font-size: 1.4rem; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===== SERVICIOS ===== */
+.servicios { padding: 110px 0; background: var(--dark); }
+.section-label {
+  font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px; display: block;
+}
+.section-title { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 16px; }
+.section-sub { color: var(--gray); max-width: 480px; font-size: .95rem; }
+
+.servicios-header { margin-bottom: 64px; }
+.servicios-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--dark3); border-radius: var(--radius); overflow: hidden; }
+
+.servicio-card {
+  background: var(--dark2); padding: 40px 32px;
+  position: relative; overflow: hidden;
+  transition: var(--transition); cursor: default;
+}
+.servicio-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: var(--transition);
+}
+.servicio-card:hover { background: #1e1e1e; }
+.servicio-card:hover::before { transform: scaleX(1); }
+
+.servicio-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem; color: rgba(200,169,110,.12);
+  position: absolute; top: 16px; right: 24px;
+  line-height: 1; transition: var(--transition);
+}
+.servicio-card:hover .servicio-num { color: rgba(200,169,110,.22); }
+
+.servicio-icon { font-size: 1.8rem; margin-bottom: 20px; }
+.servicio-card h3 { font-size: 1.4rem; margin-bottom: 10px; }
+.servicio-card p { font-size: .85rem; color: var(--gray); line-height: 1.7; margin-bottom: 24px; }
+
+.servicio-precio {
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(255,255,255,.07); padding-top: 20px;
+}
+.precio-desde { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gray2); }
+.precio-val {
+  font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+  color: var(--gold); letter-spacing: .04em;
+}
+
+/* ===== EQUIPO ===== */
+.equipo { padding: 110px 0; background: var(--black); }
+.equipo-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; flex-wrap: wrap; gap: 24px; }
+.equipo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+.barber-card { position: relative; overflow: hidden; border-radius: var(--radius); cursor: pointer; }
+.barber-img {
+  width: 100%; aspect-ratio: 3/4;
+  background-size: cover; background-position: center top;
+  transition: transform .5s ease;
+}
+.barber-card:hover .barber-img { transform: scale(1.04); }
+.barber-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(10,10,10,.95) 0%, transparent 100%);
+  padding: 48px 20px 20px;
+  transition: var(--transition);
+}
+.barber-name { font-size: 1.3rem; margin-bottom: 2px; }
+.barber-role { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.barber-social {
+  display: flex; gap: 8px; margin-top: 12px;
+  opacity: 0; transform: translateY(8px); transition: var(--transition);
+}
+.barber-card:hover .barber-social { opacity: 1; transform: translateY(0); }
+.barber-social a {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(200,169,110,.2); border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .7rem; color: var(--gold);
+}
+
+/* ===== GALERIA ===== */
+.galeria { padding: 110px 0; background: var(--dark); }
+.galeria-header { text-align: center; margin-bottom: 64px; }
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 220px 220px;
+  gap: 8px;
+}
+.gal-item {
+  background-size: cover; background-position: center;
+  border-radius: var(--radius); overflow: hidden;
+  position: relative; cursor: pointer;
+}
+.gal-item.big { grid-column: span 2; grid-row: span 2; }
+.gal-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(200,169,110,0);
+  transition: var(--transition);
+}
+.gal-item:hover::after { background: rgba(200,169,110,.12); }
+.gal-item:hover { transform: scale(1.01); transition: transform .3s ease; }
+
+/* ===== CITAS ===== */
+.citas { padding: 110px 0; background: var(--black); }
+.citas-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+}
+.citas-info .section-label { margin-bottom: 12px; }
+.citas-info h2 { font-size: clamp(2.5rem, 4vw, 3.5rem); margin-bottom: 20px; }
+.citas-info p { color: var(--gray); margin-bottom: 40px; font-size: .95rem; }
+
+.horario-box {
+  background: var(--dark2); border-radius: var(--radius);
+  border: 1px solid rgba(200,169,110,.15); overflow: hidden;
+  margin-bottom: 32px;
+}
+.horario-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,.05);
+  font-size: .88rem;
+}
+.horario-row:last-child { border-bottom: none; }
+.horario-day { color: rgba(245,245,240,.7); }
+.horario-time { color: var(--gold); font-weight: 600; }
+.horario-closed { color: var(--gray2); font-style: italic; }
+
+.contact-items { display: flex; flex-direction: column; gap: 12px; }
+.contact-item { display: flex; align-items: center; gap: 12px; font-size: .9rem; color: var(--gray); }
+.contact-item a { color: var(--gray); transition: var(--transition); }
+.contact-item a:hover { color: var(--gold); }
+.contact-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--dark2); border: 1px solid rgba(200,169,110,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem; flex-shrink: 0;
+}
+
+.citas-form {
+  background: var(--dark2);
+  border: 1px solid rgba(200,169,110,.15);
+  border-radius: 12px; padding: 40px;
+}
+.citas-form h3 { font-size: 1.8rem; margin-bottom: 28px; }
+
+.form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group label { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(200,169,110,.2);
+  border-radius: 6px; padding: 12px 16px;
+  color: var(--white); font-size: .9rem;
+  font-family: 'Inter', sans-serif; outline: none;
+  transition: var(--transition);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(255,255,255,.25); }
+.form-group select option { background: var(--dark); }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  background: rgba(200,169,110,.07);
+}
+.form-group input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1) opacity(.4); cursor: pointer; }
+
+.btn-submit-full {
+  width: 100%; padding: 15px;
+  background: var(--gold); color: var(--black);
+  border: none; border-radius: 6px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem; letter-spacing: .12em;
+  cursor: pointer; transition: var(--transition);
+}
+.btn-submit-full:hover { background: var(--gold2); transform: translateY(-2px); }
+
+.form-success {
+  text-align: center; padding: 40px 20px;
+}
+.form-success .check {
+  font-size: 3rem; margin-bottom: 16px; display: block;
+}
+.form-success h3 { font-size: 2rem; margin-bottom: 8px; }
+.form-success p { color: var(--gray); font-size: .9rem; }
+
+/* ===== FOOTER ===== */
+.footer { background: var(--dark); border-top: 1px solid rgba(200,169,110,.1); padding: 64px 0 0; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; }
+.footer-logo-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem; letter-spacing: .12em; color: var(--white);
+  margin-bottom: 12px; display: block;
+}
+.footer-logo-big span { color: var(--gold); }
+.footer-brand p { color: var(--gray); font-size: .85rem; line-height: 1.8; margin-bottom: 24px; }
+.social-row { display: flex; gap: 10px; }
+.social-row a {
+  width: 38px; height: 38px; border-radius: 4px;
+  border: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray); font-size: .8rem; transition: var(--transition);
+}
+.social-row a:hover { border-color: var(--gold); color: var(--gold); }
+
+.footer-col h4 {
+  font-size: .75rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--white); margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { padding: 5px 0; }
+.footer-col a { color: var(--gray); font-size: .88rem; transition: var(--transition); }
+.footer-col a:hover { color: var(--gold); }
+.footer-col li:not(:has(a)) { color: var(--gray); font-size: .88rem; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding: 20px 24px; text-align: center;
+  color: var(--gray2); font-size: .78rem;
+}
+.footer-bottom a { color: var(--gray2); }
+.footer-bottom a:hover { color: var(--gold); }
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .equipo-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: span 2; }
+}
+@media (max-width: 768px) {
+  .servicios-grid { grid-template-columns: 1fr; }
+  .galeria-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+  .gal-item.big { grid-column: span 2; grid-row: span 1; }
+  .citas-wrap { grid-template-columns: 1fr; gap: 48px; }
+  .hero-stats { display: none; }
+  .form-row-2 { grid-template-columns: 1fr; }
+  .nav-links {
+    display: none; flex-direction: column;
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: 280px; background: var(--dark);
+    padding: 80px 32px 40px; gap: 20px; z-index: 99;
+    transform: translateX(100%); transition: var(--transition);
+  }
+  .nav-links.open { display: flex; transform: translateX(0); }
+  .nav-links a { font-size: 1rem; color: rgba(245,245,240,.7); }
+  .hamburger { display: flex; }
+}
+@media (max-width: 480px) {
+  .equipo-grid { grid-template-columns: 1fr; }
+  .galeria-grid { grid-template-columns: 1fr; }
+  .gal-item.big { grid-column: span 1; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: auto; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#inicio" class="nav-logo">BLACK<span>CUT</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#citas" class="nav-cta">Reservar cita</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-line"></div>
+        <span>Barbería · Madrid · Desde 2015</span>
+      </div>
+      <h1>EL ARTE<br/>DEL <em>CORTE</em></h1>
+      <p class="hero-sub">Barberos expertos · Ambiente premium · Resultados que hablan</p>
+      <div class="hero-btns">
+        <a href="#citas" class="btn-gold">Reservar cita</a>
+        <a href="#servicios" class="btn-outline">Ver servicios</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">9+</span><span class="stat-label">Años de experiencia</span></div>
+      <div class="stat"><span class="stat-num">4K+</span><span class="stat-label">Clientes satisfechos</span></div>
+      <div class="stat"><span class="stat-num">4.9</span><span class="stat-label">Valoración Google</span></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE STRIP -->
+  <div class="strip">
+    <div class="strip-inner">
+      <div class="strip-text">
+        CORTE DE PELO <span class="strip-dot">✦</span> BARBA Y AFEITADO <span class="strip-dot">✦</span> TRATAMIENTOS CAPILARES <span class="strip-dot">✦</span> DISEÑO DE BARBA <span class="strip-dot">✦</span> COLORACIÓN <span class="strip-dot">✦</span> CORTE DE PELO <span class="strip-dot">✦</span> BARBA Y AFEITADO <span class="strip-dot">✦</span> TRATAMIENTOS CAPILARES <span class="strip-dot">✦</span> DISEÑO DE BARBA <span class="strip-dot">✦</span> COLORACIÓN <span class="strip-dot">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section class="servicios" id="servicios">
+    <div class="container">
+      <div class="servicios-header reveal">
+        <span class="section-label">Lo que hacemos</span>
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <p class="section-sub">Cada servicio es una experiencia. Usamos los mejores productos del mercado.</p>
+      </div>
+      <div class="servicios-grid">
+        <div class="servicio-card reveal">
+          <span class="servicio-num">01</span>
+          <div class="servicio-icon">✂️</div>
+          <h3>Corte Clásico</h3>
+          <p>Corte a tijera o máquina, lavado, secado y estilizado. El servicio más popular de la casa.</p>
+          <div class="servicio-precio">
+            <span class="precio-desde">Desde</span>
+            <span class="precio-val">18€</span>
+          </div>
+        </div>
+        <div class="servicio-card reveal">
+          <span class="servicio-num">02</span>
+          <div class="servicio-icon">🪒</div>
+          <h3>Barba & Afeitado</h3>
+          <p>Perfilado y arreglo de barba con navaja recta, toalla caliente y aceites hidratantes premium.</p>
+          <div class="servicio-precio">
+            <span class="precio-desde">Desde</span>
+            <span class="precio-val">14€</span>
+          </div>
+        </div>
+        <div class="servicio-card reveal">
+          <span class="servicio-num">03</span>
+          <div class="servicio-icon">💈</div>
+          <h3>Corte + Barba</h3>
+          <p>El pack completo. Corte de pelo y arreglo de barba en una sola sesión. El favorito de nuestros clientes.</p>
+          <div class="servicio-precio">
+            <span class="precio-desde">Desde</span>
+            <span class="precio-val">28€</span>
+          </div>
+        </div>
+        <div class="servicio-card reveal">
+          <span class="servicio-num">04</span>
+          <div class="servicio-icon">🎨</div>
+          <h3>Coloración</h3>
+          <p>Tinte, mechas o decoloración. Especialistas en coloración masculina moderna y discreta.</p>
+          <div class="servicio-precio">
+            <span class="precio-desde">Desde</span>
+            <span class="precio-val">35€</span>
+          </div>
+        </div>
+        <div class="servicio-card reveal">
+          <span class="servicio-num">05</span>
+          <div class="servicio-icon">💆</div>
+          <h3>Tratamiento Capilar</h3>
+          <p>Hidratación profunda, anticaída o anticaspa. Masaje de cuero cabelludo incluido.</p>
+          <div class="servicio-precio">
+            <span class="precio-desde">Desde</span>
+            <span class="precio-val">22€</span>
+          </div>
+        </div>
+        <div class="servicio-card reveal">
+          <span class="servicio-num">06</span>
+          <div class="servicio-icon">👦</div>
+          <h3>Corte Infantil</h3>
+          <p>Para los más pequeños hasta 12 años. Paciencia, entretenimiento y el mejor resultado.</p>
+          <div class="servicio-precio">
+            <span class="precio-desde">Desde</span>
+            <span class="precio-val">12€</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section class="equipo" id="equipo">
+    <div class="container">
+      <div class="equipo-header">
+        <div class="reveal">
+          <span class="section-label">Conoce a los artistas</span>
+          <h2 class="section-title">Nuestro Equipo</h2>
+        </div>
+        <a href="#citas" class="btn-gold reveal">Reservar con ellos</a>
+      </div>
+      <div class="equipo-grid">
+        <div class="barber-card reveal">
+          <div class="barber-img" style="background-image: url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80')"></div>
+          <div class="barber-info">
+            <h3 class="barber-name">Carlos Reyes</h3>
+            <span class="barber-role">Master Barber · Fundador</span>
+            <div class="barber-social">
+              <a href="#">ig</a><a href="#">fb</a>
+            </div>
+          </div>
+        </div>
+        <div class="barber-card reveal">
+          <div class="barber-img" style="background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80')"></div>
+          <div class="barber-info">
+            <h3 class="barber-name">Miguel Torres</h3>
+            <span class="barber-role">Senior Barber · Colorista</span>
+            <div class="barber-social">
+              <a href="#">ig</a><a href="#">fb</a>
+            </div>
+          </div>
+        </div>
+        <div class="barber-card reveal">
+          <div class="barber-img" style="background-image: url('https://images.unsplash.com/photo-1548142813-c348350df52b?w=600&q=80')"></div>
+          <div class="barber-info">
+            <h3 class="barber-name">Álvaro Sanz</h3>
+            <span class="barber-role">Barber · Especialista Barba</span>
+            <div class="barber-social">
+              <a href="#">ig</a><a href="#">fb</a>
+            </div>
+          </div>
+        </div>
+        <div class="barber-card reveal">
+          <div class="barber-img" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80')"></div>
+          <div class="barber-info">
+            <h3 class="barber-name">Javier Luna</h3>
+            <span class="barber-role">Junior Barber · Fade Expert</span>
+            <div class="barber-social">
+              <a href="#">ig</a><a href="#">fb</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="galeria" id="galeria">
+    <div class="container">
+      <div class="galeria-header reveal">
+        <span class="section-label">Nuestro trabajo</span>
+        <h2 class="section-title">Galería</h2>
+      </div>
+      <div class="galeria-grid">
+        <div class="gal-item big reveal" style="background-image: url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=80')"></div>
+        <div class="gal-item reveal" style="background-image: url('https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?w=600&q=80')"></div>
+        <div class="gal-item reveal" style="background-image: url('https://images.unsplash.com/photo-1534297635766-a262cdcb8ee4?w=600&q=80')"></div>
+        <div class="gal-item reveal" style="background-image: url('https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80')"></div>
+        <div class="gal-item reveal" style="background-image: url('https://images.unsplash.com/photo-1584302179602-e4c3d3fd629d?w=600&q=80')"></div>
+        <div class="gal-item reveal" style="background-image: url('https://images.unsplash.com/photo-1596728325488-58c87691e9af?w=600&q=80')"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITAS -->
+  <section class="citas" id="citas">
+    <div class="container">
+      <div class="citas-wrap">
+        <div class="citas-info">
+          <span class="section-label reveal">Reserva tu turno</span>
+          <h2 class="section-title reveal">¿Listo para el cambio?</h2>
+          <p class="reveal">Reserva tu cita en menos de un minuto. Sin esperas, sin sorpresas.</p>
+
+          <div class="horario-box reveal">
+            <div class="horario-row"><span class="horario-day">Lunes – Viernes</span><span class="horario-time">09:00 – 21:00</span></div>
+            <div class="horario-row"><span class="horario-day">Sábado</span><span class="horario-time">09:00 – 20:00</span></div>
+            <div class="horario-row"><span class="horario-day">Domingo</span><span class="horario-closed">Cerrado</span></div>
+          </div>
+
+          <div class="contact-items reveal">
+            <div class="contact-item"><span class="contact-icon">📍</span>Calle Gran Vía 28, Madrid</div>
+            <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+34911223344">+34 911 22 33 44</a></div>
+            <div class="contact-item"><span class="contact-icon">✉️</span><a href="mailto:hola@blackcut.es">hola@blackcut.es</a></div>
+            <div class="contact-item"><span class="contact-icon">📸</span><a href="#">@blackcut.barber</a></div>
+          </div>
+        </div>
+
+        <div class="citas-form reveal" id="citas-form-wrap">
+          <h3>Reservar Cita</h3>
+          <form id="cita-form" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" placeholder="Tu nombre" required />
+              </div>
+              <div class="form-group">
+                <label>Teléfono</label>
+                <input type="tel" placeholder="+34 600 000 000" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Servicio</label>
+              <select required>
+                <option value="">Selecciona un servicio</option>
+                <option>Corte clásico — 18€</option>
+                <option>Barba y afeitado — 14€</option>
+                <option>Corte + Barba — 28€</option>
+                <option>Coloración — desde 35€</option>
+                <option>Tratamiento capilar — 22€</option>
+                <option>Corte infantil — 12€</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Barbero</label>
+              <select>
+                <option value="">Sin preferencia</option>
+                <option>Carlos Reyes</option>
+                <option>Miguel Torres</option>
+                <option>Álvaro Sanz</option>
+                <option>Javier Luna</option>
+              </select>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Fecha</label>
+                <input type="date" id="fecha-cita" required />
+              </div>
+              <div class="form-group">
+                <label>Hora</label>
+                <select required>
+                  <option value="">Selecciona</option>
+                  <option>09:00</option><option>09:30</option>
+                  <option>10:00</option><option>10:30</option>
+                  <option>11:00</option><option>11:30</option>
+                  <option>12:00</option><option>12:30</option>
+                  <option>16:00</option><option>16:30</option>
+                  <option>17:00</option><option>17:30</option>
+                  <option>18:00</option><option>18:30</option>
+                  <option>19:00</option><option>19:30</option>
+                  <option>20:00</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn-submit-full">Confirmar Cita</button>
+          </form>
+          <div class="form-success" id="form-success" style="display:none">
+            <span class="check">✅</span>
+            <h3>¡Cita Confirmada!</h3>
+            <p>Te avisaremos por WhatsApp con los detalles de tu reserva.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo-big">BLACK<span>CUT</span></span>
+        <p>Barbería premium en el corazón de Madrid.<br/>Donde el estilo se convierte en arte desde 2015.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="Facebook">fb</a>
+          <a href="#" aria-label="TikTok">tk</a>
+          <a href="#" aria-label="WhatsApp">wp</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#citas">Citas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li>Corte clásico</li>
+          <li>Barba & Afeitado</li>
+          <li>Coloración</li>
+          <li>Tratamientos</li>
+          <li>Corte infantil</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>Gran Vía 28, Madrid</li>
+          <li><a href="tel:+34911223344">+34 911 22 33 44</a></li>
+          <li><a href="mailto:hola@blackcut.es">hola@blackcut.es</a></li>
+          <li>Lun–Vie: 09–21h</li>
+          <li>Sáb: 09–20h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 BlackCut Barbershop · Todos los derechos reservados · <a href="#">Aviso legal</a> · <a href="#">Privacidad</a></p>
+    </div>
+  </footer>
+
+  <script>
+// NAVBAR
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+
+// HAMBURGER
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// FECHA MIN
+const fechaCita = document.getElementById('fecha-cita');
+if (fechaCita) fechaCita.min = new Date().toISOString().split('T')[0];
+
+// FORM
+const citaForm = document.getElementById('cita-form');
+const formSuccess = document.getElementById('form-success');
+if (citaForm) {
+  citaForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const required = citaForm.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(f => {
+      f.style.borderColor = '';
+      if (!f.value.trim()) { f.style.borderColor = '#c0392b'; valid = false; }
+    });
+    if (!valid) return;
+    const btn = citaForm.querySelector('.btn-submit-full');
+    btn.textContent = 'Reservando...';
+    btn.disabled = true;
+    setTimeout(() => {
+      citaForm.style.display = 'none';
+      formSuccess.style.display = 'block';
+    }, 1000);
+  });
+}
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+  });
+});
+  </script>
+</body>
+</html>
